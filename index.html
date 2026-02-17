@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumaiya Islam Hafsa | EEE Portfolio</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ----- ROOT & RESET ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-deep: #0b1120;
+            --bg-panel: rgba(18, 28, 48, 0.85);
+            --accent-blue: #2e7eb0;
+            --accent-teal: #3b9b8c;
+            --text-light: #e9edf2;
+            --text-muted: #9aa9b9;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+            --font-head: 'Dancing Script', cursive;
+            --font-tech: 'JetBrains Mono', monospace;
+            --font-body: 'Rajdhani', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Animated background --- */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(circle at 20% 40%, rgba(46, 126, 176, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(59, 155, 140, 0.06) 0%, transparent 40%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 50px 50px, 50px 50px;
+        }
+
+        /* --- SIDEBAR (desktop) --- */
+        .nav-container {
+            width: 280px;
+            background: rgba(8, 16, 30, 0.96);
+            border-right: 1px solid rgba(46, 126, 176, 0.25);
+            padding: 2.8rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .brand h1 {
+            font-family: var(--font-head);
+            font-size: 2.4rem;
+            background: linear-gradient(135deg, #fff, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-family: var(--font-tech);
+            font-size: 0.7rem;
+            color: var(--accent-teal);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 2rem 0;
+        }
+
+        .nav-item {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: white;
+            background: rgba(46, 126, 176, 0.1);
+            border-left-color: var(--accent-blue);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-icon {
+            color: var(--text-muted);
+            font-size: 1.7rem;
+            transition: 0.2s;
+        }
+
+        .social-icon:hover {
+            color: var(--accent-teal);
+            transform: scale(1.1);
+        }
+
+        /* --- MAIN CONTENT (desktop) --- */
+        .main-wrapper {
+            margin-left: 280px;
+            flex: 1;
+            padding: 4rem 5rem;
+            width: calc(100% - 280px);
+        }
+
+        section {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.7s ease;
+            scroll-margin-top: 100px;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Headings & Cards --- */
+        h2 {
+            font-family: var(--font-head);
+            font-size: 3.3rem;
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+            display: inline-block;
+            border-bottom: 3px solid rgba(46, 126, 176, 0.3);
+            padding-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
+            backdrop-filter: blur(6px);
+            border-top: 1px solid rgba(46, 126, 176, 0.2);
+        }
+
+        h3 {
+            color: var(--accent-teal);
+            margin-bottom: 1.5rem;
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+
+        .highlight {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .emerald-text {
+            color: var(--accent-teal);
+        }
+
+        /* --- Skills badges & progress --- */
+        .tech-badge {
+            display: inline-block;
+            background: rgba(46, 126, 176, 0.08);
+            color: var(--accent-blue);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-family: var(--font-tech);
+            font-size: 0.8rem;
+            border: 1px solid rgba(46, 126, 176, 0.3);
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .skill-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.8rem;
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid var(--accent-blue);
+            padding: 2px;
+        }
+
+        .skill-data {
+            flex-grow: 1;
+        }
+
+        .skill-meta {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-tech);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-teal));
+            border-radius: 10px;
+            transition: width 1.2s cubic-bezier(0.22, 0.98, 0.49, 1);
+        }
+
+        /* --- TIMELINE (with logo inline) --- */
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 2.2rem;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .timeline-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            object-fit: cover;
+            border: 3px solid var(--accent-teal);
+            box-shadow: 0 0 12px rgba(59, 155, 140, 0.3);
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+
+        .timeline-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .timeline-content {
+            flex-grow: 1;
+            border-left: 2px solid var(--accent-blue);
+            padding-left: 25px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-deep);
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+        }
+
+        .role-date {
+            font-family: var(--font-tech);
+            color: var(--accent-blue);
+            font-size: 0.8rem;
+        }
+
+        .role-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 5px 0 3px;
+        }
+
+        .club-name {
+            color: var(--accent-teal);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* --- MOBILE (optimized) --- */
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+
+            /* top bar */
+            .nav-container {
+                width: 100%;
+                height: auto;
+                position: fixed;
+                top: 0;
+                left: 0;
+                padding: 12px 18px;
+                background: rgba(8, 16, 30, 0.98);
+                border-right: none;
+                border-bottom: 1px solid var(--accent-blue);
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                backdrop-filter: blur(16px);
+                z-index: 200;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            }
+
+            .brand {
+                display: flex;
+                flex-direction: column;
+                flex: 2;
+                min-width: 160px;
+            }
+
+            .brand h1 {
+                font-size: 1.2rem;
+                line-height: 1.2;
+                margin-bottom: 2px;
+                background: none;
+                -webkit-text-fill-color: white;
+                color: white;
+            }
+
+            .tagline {
+                display: block;
+                font-size: 0.55rem;
+                line-height: 1.2;
+                color: var(--accent-teal);
+                letter-spacing: 1px;
+            }
+
+            .social-links {
+                display: flex !important;
+                flex-direction: row;
+                gap: 12px;
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+                flex-shrink: 0;
+            }
+
+            .social-icon {
+                font-size: 1.3rem;
+            }
+
+            /* --- LEFT NAVIGATION BAR: slim, readable, no mirror --- */
+            .nav-links {
+                position: fixed;
+                left: 0;
+                top: 80px;
+                width: 40px;
+                height: calc(100vh - 80px);
+                background: rgba(8, 16, 30, 0.95);
+                backdrop-filter: blur(10px);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 16px;
+                padding: 20px 0;
+                margin: 0;
+                border-right: 1px solid var(--accent-blue);
+                z-index: 150;
+                box-shadow: 2px 0 8px rgba(0,0,0,0.5);
+            }
+
+            .nav-item {
+                /* vertical text, upright letters, no rotation */
+                writing-mode: vertical-rl;
+                text-orientation: upright;
+                font-size: 0.65rem;   /* slightly larger for readability but still minimal */
+                padding: 2px 0;
+                letter-spacing: 0px;
+                color: var(--text-muted);
+                border-left: none;
+                border-bottom: 2px solid transparent;
+                white-space: nowrap;
+                line-height: 1.2;
+                font-weight: 600;
+                text-transform: uppercase;
+                transform: none;        /* removed mirroring rotation */
+            }
+
+            .nav-item:hover,
+            .nav-item.active {
+                border-left: none;
+                border-bottom-color: var(--accent-blue);
+                background: none;
+                color: white;
+            }
+
+            /* main content adjusted */
+            .main-wrapper {
+                margin-left: 40px;
+                width: calc(100% - 40px);
+                padding: 90px 1rem 2rem 1rem;
+            }
+
+            /* headings with left border */
+            h2 {
+                font-size: 2.2rem;
+                border-bottom: none;
+                border-left: 5px solid var(--accent-blue);
+                padding-left: 12px;
+                line-height: 1.3;
+                margin-bottom: 1.2rem;
+                display: block;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .timeline-item {
+                gap: 10px;
+            }
+
+            .timeline-logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .timeline-content {
+                padding-left: 18px;
+            }
+
+            .skill-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .role-title {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* extra small screens */
+        @media (max-width: 480px) {
+            .brand h1 {
+                font-size: 1rem;
+            }
+            .tagline {
+                font-size: 0.5rem;
+            }
+            .nav-item {
+                font-size: 0.55rem;
+            }
+            .social-icon {
+                font-size: 1.1rem;
+            }
+            h2 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <nav class="nav-container">
+        <div class="brand">
+            <h1>Sumaiya Islam Hafsa</h1>
+            <div class="tagline">Signal over noise.</div>
+            <div class="tagline">Sanctuary over chaos.</div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#about" class="nav-item active">About</a>
+            <a href="#education" class="nav-item">Education</a>
+            <a href="#skills" class="nav-item" id="skills-link">Skills</a>
+            <a href="#research" class="nav-item">Research</a>
+            <a href="#volunteer" class="nav-item">Volunteer</a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/sumaiyaislamhafsa" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:sumaiyaislamhafsa20@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <!-- ABOUT -->
+        <section id="about" class="visible">
+            <h2>About Me</h2>
+            <div class="card">
+                <p>Being a privileged student in Dhaka, I got the chance to use the latest technologies at a very early stage—around 10 or 12 years ago. I always wondered how a computer uses electricity to help me draw things I like and print them.</p>
+                <p>Later, being able to use Modems and 3G data, I was fascinated: <strong>"How do my messages reach my relatives in Australia so fast?"</strong></p>
+                <p>All these curiosities led me to <span class="highlight">Electrical and Electronics Engineering (EEE)</span>. Today, I am graduating as a <strong class="emerald-text">Communication Major</strong>. The journey from wondering about a message reaching Australia to designing a LAPS with SDR communicating to LEO Satellites was really fascinating.</p>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+            <h2>Education</h2>
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;">
+                    <div>
+                        <h3>B.Sc. in Electrical and Electronic Engineering</h3>
+                        <p class="role-date" style="font-size:1rem;">Major in Communication</p>
+                    </div>
+                    <span class="tech-badge" style="background:rgba(59, 155, 140, 0.1); color:var(--accent-teal);">Graduating Soon</span>
+                </div>
+                <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:20px 0;">
+                <p style="color:#fff;">Key Coursework:</p>
+                <div>
+                    <span class="tech-badge">Microprocessor & Interfacing</span>
+                    <span class="tech-badge">Digital Comm Lab</span>
+                    <span class="tech-badge">Capstone I, II, III</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="card">
+                <h3>SDR & Hardware</h3>
+                <div class="skill-row">
+                    <img src="rtlsdr.png" alt="SDR" class="skill-icon" onerror="this.src='https://placehold.co/48x48/1e2a3a/2e7eb0?text=SDR'">
+                    <div class="skill-data"><div class="skill-meta"><span>Simplex (RTL-SDR, Nooelec)</span><span>70%</span></div><div class="progress-track"><div class="progress-fill" data-width="70%"></div></div></div>
+                </div>
+                <div class="skill-row">
+                    <img src="hackrf.png" alt="HackRF" class="skill-icon" onerror="this.src='https://placehold.co/48x48/1e2a3a/2e7eb0?text=RF'">
+                    <div class="skill-data"><div class="skill-meta"><span>Half-Duplex (HackRF)</span><span>70%</span></div><div class="progress-track"><div class="progress-fill" data-width="70%"></div></div></div>
+                </div>
+                <div class="skill-row">
+                    <img src="limesdr.png" alt="LimeSDR" class="skill-icon" onerror="this.src='https://placehold.co/48x48/1e2a3a/2e7eb0?text=Lime'">
+                    <div class="skill-data"><div class="skill-meta"><span>Duplex (LimeSDR, USRP)</span><span>60%</span></div><div class="progress-track"><div class="progress-fill" data-width="60%"></div></div></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Software & Programming</h3>
+                <div class="skill-row">
+                    <img src="gnuradio.png" alt="GNU Radio" class="skill-icon" onerror="this.src='https://placehold.co/48x48/1e2a3a/2e7eb0?text=GNU'">
+                    <div class="skill-data"><div class="skill-meta"><span>GNU Radio</span><span>90%</span></div><div class="progress-track"><div class="progress-fill" data-width="90%"></div></div></div>
+                </div>
+                <div class="skill-row">
+                    <img src="c.png" alt="C" class="skill-icon" onerror="this.src='https://placehold.co/48x48/1e2a3a/2e7eb0?text=C'">
+                    <div class="skill-data"><div class="skill-meta"><span>C Programming</span><span>85%</span></div><div class="progress-track"><div class="progress-fill" data-width="85%"></div></div></div>
+                </div>
+                <div class="skill-row">
+                    <img src="proteus.png" alt="Proteus" class="skill-icon" onerror="this.src='https://placehold.co/48x48/1e2a3a/2e7eb0?text=Pr'">
+                    <div class="skill-data"><div class="skill-meta"><span>Proteus</span><span>78%</span></div><div class="progress-track"><div class="progress-fill" data-width="78%"></div></div></div>
+                </div>
+                <div class="skill-row">
+                    <img src="matlab.png" alt="Matlab" class="skill-icon" onerror="this.src='https://placehold.co/48x48/1e2a3a/2e7eb0?text=Mat'">
+                    <div class="skill-data"><div class="skill-meta"><span>Matlab (Link Budget)</span><span>65%</span></div><div class="progress-track"><div class="progress-fill" data-width="65%"></div></div></div>
+                </div>
+                <div class="skill-row">
+                    <img src="matlab.png" alt="Matlab" class="skill-icon" onerror="this.src='https://placehold.co/48x48/1e2a3a/2e7eb0?text=Mat'">
+                    <div class="skill-data"><div class="skill-meta"><span>Matlab (General)</span><span>35%</span></div><div class="progress-track"><div class="progress-fill" data-width="35%"></div></div></div>
+                </div>
+                <div style="margin-top:2rem;">
+                    <span class="tech-badge">STM32 CubeIDE</span>
+                    <span class="tech-badge">Cisco Packet Tracer</span>
+                    <span class="tech-badge">Cadence</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEARCH -->
+        <section id="research">
+            <h2>Research & Goals</h2>
+            <div class="card">
+                <h3>Fields of Interest</h3>
+                <div style="display:flex; flex-wrap:wrap;">
+                    <span class="tech-badge">Non-Terrestrial Network (NTN)</span>
+                    <span class="tech-badge">Wireless Communication</span>
+                    <span class="tech-badge">Signal Processing</span>
+                    <span class="tech-badge">Antenna Array</span>
+                    <span class="tech-badge">Fractional Fourier Transform</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Future Vision</h3>
+                <p>My future goal is to work on unified field projects, where we can provide healthcare and education services with robust <span class="highlight">NTN communication</span>.</p>
+                <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:20px 0;">
+                <h3>Current Research</h3>
+                <p>Currently focusing on Capstone Research regarding <strong>LAPS with SDR communicating to LEO Satellites</strong>.</p>
+            </div>
+        </section>
+
+        <!-- VOLUNTEER -->
+        <section id="volunteer">
+            <h2>Volunteer Experience</h2>
+
+            <div class="timeline-item">
+                <img src="uiussc.png" alt="SSC logo" class="timeline-logo" onerror="this.src='https://placehold.co/70x70/3b9b8c/fff?text=SSC'">
+                <div class="timeline-content">
+                    <span class="role-date">Feb 2023 - Feb 2024</span>
+                    <div class="role-title">Event Management Head</div>
+                    <span class="club-name">UIU Social Services Club</span>
+                    <p>Oversaw the planning and execution of community impact events. Led a team of 15 volunteers and created impactful booth displays.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <img src="uiumunc.png" alt="MUN logo" class="timeline-logo" onerror="this.src='https://placehold.co/70x70/3b9b8c/fff?text=MUN'">
+                <div class="timeline-content">
+                    <span class="role-date">May 2023 - Sept 2023</span>
+                    <div class="role-title">Asst. Head of Branding & Promotion</div>
+                    <span class="club-name">UIU Model United Nations Club</span>
+                    <p>Spearheaded content creation and research strategies to enhance online presence for the annual Mock MUN.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <img src="uiuccl.png" alt="CCL logo" class="timeline-logo" onerror="this.src='https://placehold.co/70x70/3b9b8c/fff?text=Comp'">
+                <div class="timeline-content">
+                    <span class="role-date">May 2022 - Aug 2022</span>
+                    <div class="role-title">General Member (Anchor)</div>
+                    <span class="club-name">UIU Computer Club</span>
+                    <p>Hosted major events including the grand orientation and managed stage situations.</p>
+                </div>
+            </div>
+        </section>
+
+        <div style="text-align:center; color:var(--text-muted); padding:2rem 0; font-size:0.9rem;">
+            © 2026 Sumaiya Islam Hafsa — signal with purpose.
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+            const skillsSection = document.getElementById('skills');
+            const skillsLink = document.getElementById('skills-link');
+            const progressBars = document.querySelectorAll('.progress-fill');
+
+            // Function to reset and animate skills bars
+            function resetAndAnimateSkills() {
+                // Disable transition temporarily
+                progressBars.forEach(bar => {
+                    bar.style.transition = 'none';
+                    bar.style.width = '0%';
+                });
+
+                // Force reflow
+                void progressBars[0]?.offsetHeight;
+
+                // Re-enable transition and set to target width
+                progressBars.forEach(bar => {
+                    bar.style.transition = ''; // revert to CSS
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }
+
+            // Click handler for skills link
+            skillsLink.addEventListener('click', function(e) {
+                e.preventDefault();  // smooth scroll handled separately
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+                // Reset and animate skills after a tiny delay to allow scroll & render
+                setTimeout(resetAndAnimateSkills, 200);
+            });
+
+            // Intersection Observer for section fade + active nav
+            function handleIntersect(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+
+                        const id = entry.target.getAttribute('id');
+                        navItems.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + id) {
+                                link.classList.add('active');
+                            }
+                        });
+
+                        // If skills section becomes visible (e.g., by scrolling), animate bars only if not already animated.
+                        // But we want them to be at correct width, not reset.
+                        if (id === 'skills') {
+                            progressBars.forEach(bar => {
+                                if (bar.style.width !== bar.getAttribute('data-width')) {
+                                    bar.style.width = bar.getAttribute('data-width');
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+
+            const observer = new IntersectionObserver(handleIntersect, {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            sections.forEach(s => observer.observe(s));
+
+            // Set initial widths for any visible section (about is visible)
+            if (skillsSection.classList.contains('visible')) {
+                progressBars.forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }
+
+            // Also handle clicks on other nav items for smooth scroll
+            navItems.forEach(item => {
+                if (item === skillsLink) return; // already handled separately
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = item.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
